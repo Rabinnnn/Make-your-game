@@ -2,7 +2,7 @@
 const game = {
   score: 0,
   lives: 3,
-  timeLeft: 60,
+  timeLeft: 180,
   isPaused: false,
   gameOver: false,
   ball: {
@@ -49,6 +49,8 @@ const elements = {
   finalScore: document.getElementById('final-score'),
   playAgainBtn: document.getElementById('play-again-btn')
 };
+
+let animationId;
 
 // Initialize Game
 function initGame() {
@@ -237,9 +239,11 @@ function togglePause() {
   game.isPaused = !game.isPaused;
   if (game.isPaused) {
     cancelAnimationFrame(animationId); // Stop the loop
+    elements.pauseMenu.classList.remove('hidden'); // Show pause menu
   } else {
     lastTime = performance.now(); // Reset timing
-    animationId = requestAnimationFrame(gameLoop);
+    // animationId = requestAnimationFrame(gameLoop);
+    elements.pauseMenu.classList.add('hidden'); // Hide pause menu
   }
 }
 // Restart Game
