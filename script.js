@@ -20,7 +20,7 @@
       const game = {
         score: 0,
         lives: 3,
-        timeLeft: 180,
+        timeLeft: 60,
         isPaused: false,
         gameOver: false,
         ball: {
@@ -81,18 +81,40 @@
       }
 
       // Game Loop (60 FPS)
+      // let lastTime = 0;
+      // function gameLoop(timestamp) {
+      //   const deltaTime = timestamp - lastTime;
+      //   if (deltaTime >= 16.67) {
+      //     if (!game.isPaused && !game.gameOver && gameStarted) {
+      //       update();
+      //       render();
+      //     }
+      //     lastTime = timestamp;
+      //   }
+      //   animationId = requestAnimationFrame(gameLoop);
+      // }
+
+      // Game Loop (Optimized for 60 FPS)
       let lastTime = 0;
+      const targetFPS = 60;
+      const targetDelta = 1000 / targetFPS;
+      let accumulatedTime = 0;
+
       function gameLoop(timestamp) {
-        const deltaTime = timestamp - lastTime;
-        if (deltaTime >= 16.67) {
-          if (!game.isPaused && !game.gameOver && gameStarted) {
-            update();
-            render();
-          }
+        if (!game.isPaused && !game.gameOver && gameStarted) {
+          const deltaTime = timestamp - lastTime;
+          accumulatedTime += deltaTime;
           lastTime = timestamp;
+
+          while (accumulatedTime >= targetDelta) {
+            update();
+            accumulatedTime -= targetDelta;
+          }
+          render();
         }
         animationId = requestAnimationFrame(gameLoop);
       }
+
 
       // Update Game State
       function update() {
