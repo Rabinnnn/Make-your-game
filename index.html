@@ -3,20 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brick Breaker</title>
+    <meta name="viewport" content="width=800, initial-scale=1.0">
+    <title>Brick Breaker / Arkanoid</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div id="game-container">
-
         <div id="start-screen">
             <h1>Brick Breaker</h1>
-            <p>Click any key to start</p>
+            <p>Press any key to start</p>
         </div>
-
-        <div id="game">
+        <div id="game" class="hidden">
             <div id="paddle"></div>
             <div id="ball"></div>
             <div id="bricks-container"></div>
@@ -26,20 +24,17 @@
                 <div class="ui-element" id="timer">Time: 180</div>
             </div>
         </div>
-
         <div id="pause-menu" class="hidden">
             <h1>PAUSED</h1>
             <button id="continue-btn">Continue</button>
             <button id="restart-btn">Restart</button>
         </div>
-
         <div id="game-over-menu" class="hidden">
             <h1>GAME OVER</h1>
             <div id="final-score">Score: 0</div>
             <button id="play-again-btn">Play Again</button>
         </div>
     </div>
-
     <script src="script.js"></script>
 </body>
 
