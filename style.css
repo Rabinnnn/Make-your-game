@@ -78,7 +78,9 @@ body {
   min-width: 120px;
 }
 
-#pause-menu, #game-over-menu, #start-screen {
+#pause-menu,
+#game-over-menu,
+#start-screen {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -92,7 +94,10 @@ body {
   box-shadow: 0 0 16px #111a;
 }
 
-#pause-menu.hidden, #game-over-menu.hidden, #start-screen.hidden, #game.hidden {
+#pause-menu.hidden,
+#game-over-menu.hidden,
+#start-screen.hidden,
+#game.hidden {
   display: none;
 }
 
@@ -108,6 +113,12 @@ button {
   font-weight: bold;
   transition: background 0.2s;
 }
+
 button:hover {
   background: linear-gradient(90deg, #00ffb3, #00cfff);
+}
+
+#start-screen {
+  box-shadow: #00cfff;
+  background: linear-gradient(90deg, #ffcc00, #ff4444);
 }
