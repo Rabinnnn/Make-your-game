@@ -38,6 +38,7 @@ body {
   left: 350px;
   box-shadow: 0 0 10px #00ffff;
   will-change: transform;
+   transform: translateZ(0);
 }
 
 #ball {
@@ -58,6 +59,7 @@ body {
   border-radius: 3px;
   box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
   will-change: transform;
+   transform: translateZ(0);
 }
 
 #ui {
