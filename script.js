@@ -54,6 +54,8 @@ const game = {
 let animationId;
 let gameStarted = false;
 let timerInterval;
+let lastTime = 0;
+let pauseStartTime = 0;
 
 // Initialize Game
 function initGame() {
@@ -80,20 +82,22 @@ function createBricks() {
   }
 }
 
-// Optimized Game Loop (60 FPS)
-let lastTime = 0;
+// Game Loop (60 FPS)
 function gameLoop(timestamp) {
   if (!lastTime) lastTime = timestamp;
   const deltaTime = timestamp - lastTime;
+  lastTime = timestamp;
+
+  // Always render, even when paused
+  render();
 
   if (!game.isPaused && !game.gameOver && gameStarted) {
-    update();
-    render();
+    update(); // Only update game logic when not paused
   }
 
-  lastTime = timestamp;
   animationId = requestAnimationFrame(gameLoop);
 }
+
 
 // Update Game State
 function update() {
@@ -130,7 +134,7 @@ function update() {
     game.ball.speedY *= -1;
   }
 
-  // Brick collisions (manual bounds check, no DOM read)
+  // Brick collisions
   for (const brick of game.bricks) {
     if (brick.active) {
       if (
@@ -144,7 +148,7 @@ function update() {
         game.ball.speedY *= -1;
         game.score += 10;
         elements.scoreDisplay.textContent = `Score: ${game.score}`;
-        break; // Prevent multiple brick hits per frame
+        break;
       }
     }
   }
@@ -167,7 +171,7 @@ function update() {
   }
 }
 
-// Render Game (only essential DOM changes)
+// Render Game
 function render() {
   elements.paddle.style.left = `${game.paddle.x}px`;
   elements.ball.style.left = `${game.ball.x}px`;
@@ -238,17 +242,18 @@ function togglePause() {
   if (gameStarted) {
     game.isPaused = !game.isPaused;
     if (game.isPaused) {
-      cancelAnimationFrame(animationId);
-      clearInterval(timerInterval);
+      pauseStartTime = Date.now();
+      clearInterval(timerInterval); // stop timer counting down
       elements.pauseMenu.classList.remove('hidden');
     } else {
-      lastTime = performance.now();
-      animationId = requestAnimationFrame(gameLoop);
-      startTimer();
+      const pauseDuration = Math.floor((Date.now() - pauseStartTime) / 1000);
+      game.timeLeft = Math.max(game.timeLeft - pauseDuration, 0);
+      startTimer(); // resume timer
       elements.pauseMenu.classList.add('hidden');
     }
   }
 }
+
 
 // Restart Game
 function restartGame() {
@@ -259,7 +264,8 @@ function restartGame() {
 function startGame() {
   startScreen.classList.add('hidden');
   gameDiv.classList.remove('hidden');
-  gameLoop(performance.now());
+  lastTime = performance.now(); // ✅ Sync game loop on start
+  gameLoop(lastTime);
   startTimer();
 }
 
