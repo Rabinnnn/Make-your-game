@@ -28,6 +28,11 @@ body {
   overflow: hidden;
 }
 
+#ball, #paddle {
+  will-change: transform;
+}
+
+
 #paddle {
   position: absolute;
   width: 100px;
@@ -142,4 +147,63 @@ button:hover {
   padding: 10px 20px;
   font-size: 16px;
   cursor: pointer;
+}
+
+/* Add this to your existing style.css */
+
+/* Keyframes for the glowing animation */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 15px #00f;
+    }
+    50% {
+        box-shadow: 0 0 10px #00f, 0 0 20px #00f, 0 0 30px #00f;
+    }
+    100% {
+        box-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 15px #00f;
+    }
+}
+
+/* Apply the glow animation when the 'glowing' class is present */
+#pause-menu.glowing {
+    animation: glow 1.5s infinite alternate; /* Apply glow animation */
+}
+
+/* You might want to make the pause menu look better with some base styles */
+#pause-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 30px 50px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 100; /* Ensure it's above other game elements */
+    border: 2px solid #00f; /* Add a border to enhance glow */
+}
+
+#pause-menu h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: #fff; /* Ensure text color is visible */
+}
+
+#pause-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: background-color 0.2s ease;
+}
+
+#pause-menu button:hover {
+    background-color: #0056b3;
 }
