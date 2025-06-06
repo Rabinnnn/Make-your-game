@@ -1,209 +1,218 @@
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background-color: #121212;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  font-family: 'Arial', sans-serif;
-  overflow: hidden;
+    background-color: #121212;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
 }
 
 #game-container {
-  position: relative;
-  width: 800px;
-  height: 600px;
+    position: relative;
+    width: 800px;
+    height: 600px;
 }
 
 #game {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background-color: #000;
-  overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    overflow: hidden;
 }
-
-#ball, #paddle {
-  will-change: transform;
-}
-
 
 #paddle {
-  position: absolute;
-  width: 100px;
-  height: 15px;
-  background: linear-gradient(90deg, #00ffff, #0088ff);
-  border-radius: 8px;
-  bottom: 30px;
-  left: 350px;
-  box-shadow: 0 0 10px #00ffff;
-  will-change: transform;
-   transform: translateZ(0);
+    position: absolute;
+    width: 100px;
+    height: 15px;
+    background: linear-gradient(90deg, #00ffff, #0088ff);
+    border-radius: 8px;
+    bottom: 30px;
+    left: 350px;
+    box-shadow: 0 0 10px #00ffff;
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 #ball {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 8px white;
-  will-change: transform;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    will-change: transform;
 }
 
 .brick {
-  position: absolute;
-  width: 76px;
-  height: 26px;
-  background: linear-gradient(135deg, #ff4444, #ff0000);
-  border-radius: 3px;
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
-  will-change: transform;
-   transform: translateZ(0);
+    position: absolute;
+    width: 76px;
+    height: 26px;
+    background: linear-gradient(135deg, #ff4444, #ff0000);
+    border-radius: 3px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+    will-change: transform;
+    transform: translateZ(0); /* Ensure hardware acceleration */
+    /* --- NEW: Brick Animation --- */
+    animation: brick-pulse 3s infinite alternate ease-in-out; /* Subtle pulse animation */
 }
 
 #ui {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  color: white;
-  font-size: 18px;
-  display: flex;
-  gap: 20px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 18px;
+    display: flex;
+    gap: 20px;
 }
 
 .ui-element {
-  text-shadow: 0 0 5px white;
+    text-shadow: 0 0 5px white;
 }
 
+/* Base styles for pause/game over menu */
 #pause-menu,
 #game-over-menu {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(0, 0, 0, 0.8);
-  color: white;
-  padding: 30px;
-  border-radius: 10px;
-  text-align: center;
-  border: 2px solid #00ffff;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-  z-index: 10;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #00ffff; /* Consistent border color */
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); /* Base glow */
+    z-index: 10;
+    min-width: 280px;
+    min-height: 160px;
+    box-sizing: border-box;
+    overflow: hidden; /* Crucial for keeping the light point within bounds */
 }
 
 #pause-menu h1,
 #game-over-menu h1 {
-  margin-bottom: 20px;
-  color: #00ffff;
-  text-shadow: 0 0 10px #00ffff;
+    margin-bottom: 20px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
 }
 
 button {
-  background: linear-gradient(135deg, #00ffff, #0088ff);
-  border: none;
-  color: black;
-  padding: 10px 20px;
-  margin: 10px 5px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
+    background: linear-gradient(135deg, #00ffff, #0088ff);
+    border: none;
+    color: black;
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
 }
 
 button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 10px #00ffff;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #00ffff;
 }
 
 .hidden {
-  display: none;
+    display: none;
 }
-
 
 #start-screen {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: rgba(0, 0, 0, 0.8);
-  color: white;
-  padding: 30px;
-  border-radius: 10px;
-  text-align: center;
-  z-index: 10;
-}
-
-#start-screen h1 {
-  margin-bottom: 20px;
-}
-
-#start-screen button {
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-/* Add this to your existing style.css */
-
-/* Keyframes for the glowing animation */
-@keyframes glow {
-    0% {
-        box-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 15px #00f;
-    }
-    50% {
-        box-shadow: 0 0 10px #00f, 0 0 20px #00f, 0 0 30px #00f;
-    }
-    100% {
-        box-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 15px #00f;
-    }
-}
-
-/* Apply the glow animation when the 'glowing' class is present */
-#pause-menu.glowing {
-    animation: glow 1.5s infinite alternate; /* Apply glow animation */
-}
-
-/* You might want to make the pause menu look better with some base styles */
-#pause-menu {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background-color: rgba(0, 0, 0, 0.8);
     color: white;
-    padding: 30px 50px;
+    padding: 30px;
     border-radius: 10px;
     text-align: center;
-    z-index: 100; /* Ensure it's above other game elements */
-    border: 2px solid #00f; /* Add a border to enhance glow */
+    z-index: 10;
 }
 
-#pause-menu h1 {
-    font-size: 3em;
+#start-screen h1 {
     margin-bottom: 20px;
-    color: #fff; /* Ensure text color is visible */
 }
 
-#pause-menu button {
-    display: block;
-    width: 100%;
+#start-screen button {
     padding: 10px 20px;
-    margin-bottom: 10px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 5px;
+    font-size: 16px;
     cursor: pointer;
-    font-size: 1.2em;
-    transition: background-color 0.2s ease;
 }
 
-#pause-menu button:hover {
-    background-color: #0056b3;
+/* --- ANIMATIONS FOR PAUSE MENU --- */
+
+/* Keyframes for the overall glowing effect of the menu */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.7),
+                    0 0 20px rgba(0, 255, 255, 0.5),
+                    0 0 30px rgba(0, 255, 255, 0.3);
+        opacity: 0.95;
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(0, 255, 255, 1),
+                    0 0 40px rgba(0, 255, 255, 0.8),
+                    0 0 60px rgba(0, 255, 255, 0.6);
+        opacity: 1;
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.7),
+                    0 0 20px rgba(0, 255, 255, 0.5),
+                    0 0 30px rgba(0, 255, 255, 0.3);
+        opacity: 0.95;
+    }
+}
+
+/* Keyframes for the small light point moving along the border */
+@keyframes moving-light {
+    0% { top: -5px; left: -5px; }
+    20% { top: -5px; left: calc(100% - 5px); }
+    25% { top: -5px; left: calc(100% - 5px); }
+    45% { top: calc(100% - 5px); left: calc(100% - 5px); }
+    50% { top: calc(100% - 5px); left: calc(100% - 5px); }
+    70% { top: calc(100% - 5px); left: -5px; }
+    75% { top: calc(100% - 5px); left: -5px; }
+    95% { top: -5px; left: -5px; }
+    100% { top: -5px; left: -5px; }
+}
+
+
+/* Apply the general glow animation when the 'glowing' class is present */
+#pause-menu.glowing {
+    animation: glow 2s infinite alternate ease-in-out;
+    will-change: box-shadow, opacity;
+}
+
+/* Pseudo-element for the moving light point */
+#pause-menu.glowing::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 5px 3px rgba(255, 255, 255, 0.8),
+                0 0 15px 7px rgba(0, 255, 255, 0.7);
+    z-index: 1;
+
+    animation: moving-light 6s linear infinite;
+    will-change: top, left;
+}
+
+/* --- NEW: Bricks Animation Keyframes --- */
+@keyframes brick-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.99); opacity: 0.98; } /* Very subtle decrease */
+    100% { transform: scale(1); opacity: 1; }
 }
