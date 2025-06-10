@@ -93,7 +93,7 @@ function gameLoop(timestamp) {
     }
 
     lastTime = timestamp;
-    // IMPORTANT: Always request next frame to maintain FPS, even when paused
+    //  Always request next frame to maintain FPS, even when paused
     animationId = requestAnimationFrame(gameLoop);
 }
 
@@ -235,17 +235,15 @@ function setupEventListeners() {
     elements.playAgainBtn.addEventListener('click', restartGame);
 }
 
-// Pause Game - MODIFIED
+// Pause Game 
 function togglePause() {
     if (gameStarted && !game.gameOver) {
         game.isPaused = !game.isPaused;
         if (game.isPaused) {
-            // DO NOT cancelAnimationFrame(animationId); - Keep it running for 60 FPS
             clearInterval(timerInterval);
             elements.pauseMenu.classList.remove('hidden');
             elements.pauseMenu.classList.add('glowing'); // Add class to start glow animation
         } else {
-            // DO NOT restart animationId = requestAnimationFrame(gameLoop); - Already running
             startTimer();
             elements.pauseMenu.classList.add('hidden');
             elements.pauseMenu.classList.remove('glowing'); // Remove class to stop glow
@@ -262,7 +260,6 @@ function restartGame() {
 function startGame() {
     startScreen.classList.add('hidden');
     gameDiv.classList.remove('hidden');
-    // Call gameLoop for the first time; it will then perpetually schedule itself
     gameLoop(performance.now());
     startTimer();
 }
